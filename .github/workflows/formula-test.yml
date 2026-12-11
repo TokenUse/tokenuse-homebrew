@@ -1,6 +1,7 @@
 name: Formula Test
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -33,7 +34,9 @@ jobs:
           fi
 
       - name: Tap local checkout
-        run: brew tap --custom-remote tokenuse/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap --custom-remote tokenuse/tap "$GITHUB_WORKSPACE"
+          brew trust --formula tokenuse/tap/tokenuse
 
       - name: Audit formula
         run: brew audit --strict --formula tokenuse/tap/tokenuse
