@@ -1,7 +1,7 @@
 class Tokenuse < Formula
   desc "Track Claude Code and OpenAI Codex usage and costs"
   homepage "https://tokenuse.ai"
-  version "0.4.7"
+  version "0.4.9"
   license "MIT"
 
   livecheck do
@@ -12,24 +12,24 @@ class Tokenuse < Formula
   on_macos do
     on_intel do
       url "https://github.com/tokenuse/tokenuse/releases/download/v#{version}/tokenuse_#{version}_darwin_amd64.tar.gz"
-      sha256 "0b0a8c92fba8002c28496540d7a6a8af8cb25fb82bc74523be810c25c09cc635"
+      sha256 "fd8204f8b1201ea8730112fd71ca6fbc34fcfbc06b6ce355ffbc943abed6adcb"
     end
 
     on_arm do
       url "https://github.com/tokenuse/tokenuse/releases/download/v#{version}/tokenuse_#{version}_darwin_arm64.tar.gz"
-      sha256 "38a6d59b53db28097e9bbe31d0afb039085b52cc4a7dadf0fd4b1352762893e4"
+      sha256 "698dd072443bd3bc4711fc2b284ba52272d7bc22a5cf50cec23ccf104e1a5615"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/tokenuse/tokenuse/releases/download/v#{version}/tokenuse_#{version}_linux_amd64.tar.gz"
-      sha256 "1d0867df890a16fe5f54b62d50df067acf345cdcae1db7d2b1bd267ddff6bbef"
+      sha256 "60e9324b43970e05b7c67ad76e9fdf1b7cf03837e87f1c8a9056f494635fa0fa"
     end
 
     on_arm do
       url "https://github.com/tokenuse/tokenuse/releases/download/v#{version}/tokenuse_#{version}_linux_arm64.tar.gz"
-      sha256 "e69fb2421d933a3b41cbb2cfa93a0fd79a9d53905e9adb7bc2ed51cbc24121e4"
+      sha256 "33c66d615e58d1ab29a909644e26a13d08f0cfcfa37fa0c35f1603ce40fca496"
     end
   end
 
