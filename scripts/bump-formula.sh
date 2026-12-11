@@ -62,20 +62,22 @@ ruby - "$FORMULA_FILE" "$VERSION" "$DARWIN_AMD64" "$DARWIN_ARM64" "$LINUX_AMD64"
 formula_path, version, darwin_amd64, darwin_arm64, linux_amd64, linux_arm64 = ARGV
 text = File.read(formula_path)
 
-unless text.sub!(/version "[^"]+"/, %(version "#{version}"))
-  abort "version line not found in #{formula_path}"
-end
+checksums = {
+  "darwin_amd64" => darwin_amd64,
+  "darwin_arm64" => darwin_arm64,
+  "linux_amd64" => linux_amd64,
+  "linux_arm64" => linux_arm64
+}
 
-checksums = [darwin_amd64, darwin_arm64, linux_amd64, linux_arm64]
-index = 0
-text = text.gsub(/sha256 "[0-9a-fA-F]{64}"/) do
-  checksum = checksums[index]
-  abort "more sha256 lines than expected in #{formula_path}" unless checksum
-  index += 1
-  %(sha256 "#{checksum}")
+release_base = "https://github.com/tokenuse/tokenuse/releases/download"
+checksums.each do |platform, checksum|
+  asset = "tokenuse_#{version}_#{platform}.tar.gz"
+  block = %r{url "#{Regexp.escape(release_base)}/v[^/"]+/tokenuse_[^"]+_#{platform}\.tar\.gz"\n( +)sha256 "[0-9a-fA-F]{64}"}
+  abort "expected one archive for #{platform} in #{formula_path}" unless text.scan(block).length == 1
+  text.sub!(block) do
+    %(url "#{release_base}/v#{version}/#{asset}"\n#{Regexp.last_match(1)}sha256 "#{checksum}")
+  end
 end
-
-abort "expected 4 sha256 lines in #{formula_path}, found #{index}" unless index == 4
 
 print text
 RUBY
