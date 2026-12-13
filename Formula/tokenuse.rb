@@ -10,25 +10,25 @@ class Tokenuse < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.9/tokenuse_0.4.9_darwin_amd64.tar.gz"
-      sha256 "fd8204f8b1201ea8730112fd71ca6fbc34fcfbc06b6ce355ffbc943abed6adcb"
+      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.10/tokenuse_0.4.10_darwin_amd64.tar.gz"
+      sha256 "5575144a96599697c8ced366d6bc72d79bfe52b5f5d52b731cb681f08d5907ed"
     end
 
     on_arm do
-      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.9/tokenuse_0.4.9_darwin_arm64.tar.gz"
-      sha256 "698dd072443bd3bc4711fc2b284ba52272d7bc22a5cf50cec23ccf104e1a5615"
+      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.10/tokenuse_0.4.10_darwin_arm64.tar.gz"
+      sha256 "64214d8e1d725f5d161e0dc885f07853deb88f5b42e57993a03893afdfdd0056"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.9/tokenuse_0.4.9_linux_amd64.tar.gz"
-      sha256 "60e9324b43970e05b7c67ad76e9fdf1b7cf03837e87f1c8a9056f494635fa0fa"
+      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.10/tokenuse_0.4.10_linux_amd64.tar.gz"
+      sha256 "986034fe6cbdf8460dd116d4ef5b84a6e70856c16aa7c9a026686941490c5f2f"
     end
 
     on_arm do
-      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.9/tokenuse_0.4.9_linux_arm64.tar.gz"
-      sha256 "33c66d615e58d1ab29a909644e26a13d08f0cfcfa37fa0c35f1603ce40fca496"
+      url "https://github.com/tokenuse/tokenuse/releases/download/v0.4.10/tokenuse_0.4.10_linux_arm64.tar.gz"
+      sha256 "9994f017b9555e257c5121b1bdada6bf583868302a634ee73878ee60a4fb433f"
     end
   end
 
